@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# =============================================================================
+# pre-commit hook: Runs secret detection and cybersecurity scan on staged files
+# =============================================================================
+
+REPO_ROOT=$(git rev-parse --show-toplevel 2>/dev/null)
+
+if [ -z "$REPO_ROOT" ]; then
+  echo "ERROR: Cannot determine repository root."
+  exit 1
+fi
+
+SCANNER="${REPO_ROOT}/scripts/scan-secrets.sh"
+
+if [ ! -f "$SCANNER" ]; then
+  echo "WARNING: Secret scanner not found at ${SCANNER}"
+  echo "Skipping security scan. Please restore scripts/scan-secrets.sh"
+  exit 0
+fi
+
+STAGED_FILES=$(git diff --cached --name-only --diff-filter=ACMR)
+if [ -z "$STAGED_FILES" ]; then
+  exit 0
+fi
+
+exec bash "$SCANNER" --staged

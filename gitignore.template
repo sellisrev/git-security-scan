@@ -1,0 +1,103 @@
+# =============================================================================
+# Security: Secret and credential files
+# =============================================================================
+
+# Claude / Anthropic configuration (contains API keys)
+.claude.json
+**/.claude.json
+
+# Environment variable files
+.env
+.env.*
+!.env.example
+!.env.template
+
+# Private keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa
+id_rsa.*
+id_dsa
+id_dsa.*
+id_ecdsa
+id_ecdsa.*
+id_ed25519
+id_ed25519.*
+
+# AWS
+.aws/
+aws-credentials*
+
+# GCP / Google
+service-account*.json
+gcloud-*.json
+*-credentials.json
+
+# Azure
+.azure/
+*.publishsettings
+
+# Terraform
+*.tfvars
+*.tfstate
+*.tfstate.*
+.terraform/
+
+# Vault / secrets managers
+vault-token
+.vault-token
+
+# Credential and secret files
+credentials
+credentials.*
+*.credentials
+secrets.*
+.htpasswd
+.netrc
+.pgpass
+wp-config.php
+.npmrc
+
+# Docker secrets
+docker-compose.override.yml
+.docker/config.json
+
+# =============================================================================
+# Node.js
+# =============================================================================
+node_modules/
+npm-debug.log*
+yarn-error.log*
+.yarn/cache
+.pnp.*
+
+# =============================================================================
+# Build output
+# =============================================================================
+dist/
+build/
+out/
+coverage/
+
+# =============================================================================
+# Database files
+# =============================================================================
+*.sqlite
+*.sqlite3
+*.db
+
+# =============================================================================
+# OS and IDE files
+# =============================================================================
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/settings.json
+*.swp
+*.swo
+*~
